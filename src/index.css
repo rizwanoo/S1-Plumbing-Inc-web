@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #17354D;
+  --color-blue: #2876A5;
+  --color-teal: #2FA6A0;
+  --color-copper: #B97851;
+  --color-silver: #B8C3CC;
+  --color-warm-white: #FBFAF7;
+  --color-stone: #EEEFEA;
+  --color-pale-blue: #E8F0F3;
+  --color-slate-deep: #293943;
+  --color-graphite: #414B51;
+
+  --font-display: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #FBFAF7;
+    color: #293943;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid #2FA6A0;
+    outline-offset: 3px;
+  }
+}
+
+/* Borderless transparent CTA with animated architectural underline & arrow glide */
+.s1-cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0.625rem 0;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 0.8125rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: color 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.s1-cta::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.3rem;
+  height: 1.5px;
+  background-color: currentColor;
+  transform-origin: left center;
+  transform: scaleX(0.38);
+  opacity: 0.55;
+  transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1), opacity 220ms ease;
+}
+
+.s1-cta:hover::after,
+.s1-cta:focus-visible::after {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+.s1-cta .s1-cta-arrow {
+  display: inline-block;
+  transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.s1-cta:hover .s1-cta-arrow,
+.s1-cta:focus-visible .s1-cta-arrow {
+  transform: translateX(5px);
+}
+
+/* Subtle architectural image zoom */
+.s1-media-wrap {
+  overflow: hidden;
+  border-radius: 0;
+}
+
+.s1-media-wrap img {
+  transition: transform 900ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.s1-media-wrap:hover img {
+  transform: scale(1.028);
+}
+
+/* Hairline architectural inputs (zero boxes/cards) */
+.s1-field-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1.5px solid rgba(23, 53, 77, 0.22);
+  border-radius: 0;
+  padding: 0.75rem 0;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  color: #293943;
+  transition: border-color 200ms ease;
+}
+
+.s1-field-input::placeholder {
+  color: rgba(65, 75, 81, 0.5);
+}
+
+.s1-field-input:focus {
+  outline: none;
+  border-bottom-color: #2876A5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .s1-cta::after,
+  .s1-cta .s1-cta-arrow,
+  .s1-media-wrap img {
+    transition: none;
+  }
+}
